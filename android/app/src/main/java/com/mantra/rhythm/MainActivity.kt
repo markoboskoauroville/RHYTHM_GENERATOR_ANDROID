@@ -37,9 +37,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -52,7 +55,8 @@ object Om {
     val ivory2 = Color(0xFFC3BDA9)
     val glass = Color(0xFF14110D)
     val lit = Color(0xFFF0C890)
-    val face = FontFamily(Font(R.font.josefin_sans))
+    @OptIn(ExperimentalTextApi::class)      // the file holds every weight and opens at the thinnest: the web's 400 is asked for
+    val face = FontFamily(Font(R.font.josefin_sans, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))))
 }
 
 @Composable
